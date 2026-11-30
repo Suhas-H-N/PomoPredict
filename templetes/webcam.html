@@ -9,25 +9,18 @@
 <body>
   {% include "_nav.html" %}
   <div class="container">
-    <h1>📷 Webcam Diagnose</h1>
-    <p class="subtitle">Point your camera at a pomegranate leaf or fruit and capture a frame.</p>
+    <h1>📷 <span data-i18n="Webcam Diagnose">Webcam Diagnose</span></h1>
+    <p class="subtitle" data-i18n="Point your camera at a pomegranate leaf or fruit and capture a frame.">Point your camera at a pomegranate leaf or fruit and capture a frame.</p>
 
     <div class="result-card">
       <video id="video" autoplay playsinline class="preview"></video>
       <canvas id="canvas" style="display:none;"></canvas>
-      <div class="result-actions">
-        <button id="capture-btn" type="button">Capture &amp; Diagnose</button>
-      </div>
+      <div class="result-actions"><button id="capture-btn" type="button" data-i18n="Capture & Diagnose">Capture &amp; Diagnose</button></div>
       <div id="status" class="hint"></div>
     </div>
-
     <div id="result-container"></div>
-
-    <p class="disclaimer">
-      Educational demo — not a substitute for advice from a certified agronomist.
-    </p>
+    <p class="disclaimer" data-i18n="Educational demo — not a substitute for advice from a certified agronomist.">Educational demo — not a substitute for advice from a certified agronomist.</p>
   </div>
-
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

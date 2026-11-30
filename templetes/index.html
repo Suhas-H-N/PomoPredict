@@ -6,13 +6,14 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  {% include "_nav.html" %}
   <div class="container">
-    <h1>🍎 Pomegranate Disease Prediction</h1>
-    <p class="subtitle">Upload a leaf or fruit photo to check for common pomegranate diseases.</p>
+    <h1>🍎 <span data-i18n="Pomegranate Disease Prediction">Pomegranate Disease Prediction</span></h1>
+    <p class="subtitle" data-i18n="Upload a leaf or fruit photo to check for common pomegranate diseases.">Upload a leaf or fruit photo to check for common pomegranate diseases.</p>
 
     <form method="POST" enctype="multipart/form-data" class="upload-form">
-      <input type="file" name="image" accept="image/*" required>
-      <button type="submit">Diagnose</button>
+      <input type="file" name="image" accept="image/*" required aria-label="Choose image">
+      <button type="submit" data-i18n="Diagnose">Diagnose</button>
     </form>
 
     {% if error %}
@@ -22,7 +23,6 @@
     {% if image_url %}
       <div class="result-card">
         <img src="/{{ image_url }}" alt="Uploaded pomegranate photo" class="preview">
-
         {% if predictions %}
           <h2>Results</h2>
           <ul class="predictions">
@@ -32,12 +32,8 @@
                   <span class="label">{{ label.replace('_', ' ') }}</span>
                   <span class="confidence">{{ (confidence * 100) | round(1) }}%</span>
                 </div>
-                <div class="bar-track">
-                  <div class="bar-fill" style="width: {{ (confidence * 100) | round(1) }}%"></div>
-                </div>
-                {% if note %}
-                  <p class="note">{{ note }}</p>
-                {% endif %}
+                <div class="bar-track"><div class="bar-fill" style="width: {{ (confidence * 100) | round(1) }}%"></div></div>
+                {% if note %}<p class="note">{{ note }}</p>{% endif %}
               </li>
             {% endfor %}
           </ul>
@@ -45,9 +41,7 @@
       </div>
     {% endif %}
 
-    <p class="disclaimer">
-      Educational demo — not a substitute for advice from a certified agronomist.
-    </p>
+    <p class="disclaimer" data-i18n="Educational demo — not a substitute for advice from a certified agronomist.">Educational demo — not a substitute for advice from a certified agronomist.</p>
   </div>
 </body>
 </html>

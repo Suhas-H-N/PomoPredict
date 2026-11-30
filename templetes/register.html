@@ -9,24 +9,22 @@
 <body>
   {% include "_nav.html" %}
   <div class="container">
-    <h1>Create an account</h1>
-    <p class="subtitle">Optional — lets you save history, download PDF reports, and flag corrections.</p>
+    <h1 data-i18n="Create an account">Create an account</h1>
+    <p class="subtitle" data-i18n="Optional — lets you save history, download PDF reports, and flag corrections.">Optional — lets you save history, download PDF reports, and flag corrections.</p>
 
-    {% if error %}
-      <div class="alert">{{ error }}</div>
-    {% endif %}
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
 
     <form method="POST" class="auth-form">
-      <label>Username
+      <label><span data-i18n="Username">Username</span>
         <input type="text" name="username" required autofocus autocomplete="username" maxlength="40">
       </label>
-      <label>Password
+      <label><span data-i18n="Password">Password</span>
         <input type="password" name="password" required autocomplete="new-password" minlength="6">
       </label>
-      <button type="submit">Sign up</button>
+      <button type="submit" data-i18n="Sign up">Sign up</button>
     </form>
 
-    <p class="hint">Already have an account? <a href="{{ url_for('login') }}">Log in</a>.</p>
+    <p class="hint"><span data-i18n="Already have an account?">Already have an account?</span> <a href="{{ url_for('login') }}" data-i18n="Log in">Log in</a>.</p>
   </div>
 </body>
 </html>

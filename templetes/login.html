@@ -9,25 +9,23 @@
 <body>
   {% include "_nav.html" %}
   <div class="container">
-    <h1>Log in</h1>
-    <p class="subtitle">Optional — lets you save history, download PDF reports, and flag corrections.</p>
+    <h1 data-i18n="Log in">Log in</h1>
+    <p class="subtitle" data-i18n="Optional — lets you save history, download PDF reports, and flag corrections.">Optional — lets you save history, download PDF reports, and flag corrections.</p>
 
-    {% if error %}
-      <div class="alert">{{ error }}</div>
-    {% endif %}
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
 
     <form method="POST" class="auth-form">
-      <label>Username
+      <label><span data-i18n="Username">Username</span>
         <input type="text" name="username" required autofocus autocomplete="username">
       </label>
-      <label>Password
+      <label><span data-i18n="Password">Password</span>
         <input type="password" name="password" required autocomplete="current-password">
       </label>
-      <button type="submit">Log in</button>
+      <button type="submit" data-i18n="Log in">Log in</button>
     </form>
 
-    <p class="hint">No account? <a href="{{ url_for('register') }}">Sign up</a>.
-      Or just <a href="{{ url_for('index') }}">continue as a guest</a>.</p>
+    <p class="hint"><span data-i18n="No account?">No account?</span> <a href="{{ url_for('register') }}" data-i18n="Sign up">Sign up</a>.
+      Or just <a href="{{ url_for('index') }}" data-i18n="continue as a guest">continue as a guest</a>.</p>
   </div>
 </body>
 </html>
