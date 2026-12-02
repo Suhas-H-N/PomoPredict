@@ -1,5 +1,8 @@
 <nav class="nav">
-  <a href="{{ url_for('index') }}" class="nav-brand">🍎 PomoPredict</a>
+  <a href="{{ url_for('index') }}" class="nav-brand">
+    <img src="{{ url_for('static', filename='pomopredict-logo.svg') }}" alt="" class="nav-logo">
+    <span>PomoPredict</span>
+  </a>
   <div class="nav-links">
     <a href="{{ url_for('index') }}" data-i18n="Diagnose">Diagnose</a>
     <a href="{{ url_for('webcam') }}" data-i18n="Webcam">Webcam</a>

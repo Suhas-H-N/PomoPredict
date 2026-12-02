@@ -1,4 +1,4 @@
-:root {
+ :root {
   --red: #a5273e;
   --red-dark: #7c1c2f;
   --bg: #fbf5f3;
@@ -161,10 +161,19 @@ h1 {
 }
 
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 700;
   color: var(--red);
   text-decoration: none;
   font-size: 16px;
+}
+
+.nav-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
 }
 
 .nav-links {
