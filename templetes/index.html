@@ -11,8 +11,16 @@
     <h1>🍎 <span data-i18n="Pomegranate Disease Prediction">Pomegranate Disease Prediction</span></h1>
     <p class="subtitle" data-i18n="Upload a leaf or fruit photo to check for common pomegranate diseases.">Upload a leaf or fruit photo to check for common pomegranate diseases.</p>
 
-    <form method="POST" enctype="multipart/form-data" class="upload-form">
-      <input type="file" name="image" accept="image/*" required aria-label="Choose image">
+    <form method="POST" enctype="multipart/form-data" class="upload-form" id="upload-form">
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" name="image" accept="image/png,image/jpeg,image/webp" multiple required
+               aria-label="Choose images" data-i18n-aria-label="Choose images" id="image-input">
+        <label for="image-input" class="drop-zone-label">
+          <strong data-i18n="Choose images or drop them here">Choose images or drop them here</strong>
+          <span data-i18n="PNG, JPG, or WebP · 16 MB total request limit">PNG, JPG, or WebP · 16 MB total request limit</span>
+        </label>
+        <div id="image-previews" class="image-previews" aria-live="polite"></div>
+      </div>
       <button type="submit" data-i18n="Diagnose">Diagnose</button>
     </form>
 
@@ -20,28 +28,44 @@
       <div class="alert">{{ error }}</div>
     {% endif %}
 
-    {% if image_url %}
+    {% for result in results %}
       <div class="result-card">
-        <img src="/{{ image_url }}" alt="Uploaded pomegranate photo" class="preview">
-        {% if predictions %}
-          <h2>Results</h2>
-          <ul class="predictions">
-            {% for label, confidence, note in predictions %}
-              <li>
-                <div class="pred-row">
-                  <span class="label">{{ label.replace('_', ' ') }}</span>
-                  <span class="confidence">{{ (confidence * 100) | round(1) }}%</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill" style="width: {{ (confidence * 100) | round(1) }}%"></div></div>
-                {% if note %}<p class="note">{{ note }}</p>{% endif %}
-              </li>
-            {% endfor %}
-          </ul>
+        <img src="/{{ result.image_url }}" alt="Uploaded pomegranate photo" class="preview">
+        <h2>{{ result.top_label.replace('_', ' ') }}
+          <span class="confidence-pill">{{ (result.top_confidence * 100) | round(1) }}%</span>
+        </h2>
+        {% if result.is_uncertain %}
+          <p class="warn" data-i18n="Confidence is low — try a clearer, closer photo.">Confidence is low — try a clearer, closer photo.</p>
         {% endif %}
+        {% if result.severity %}
+          <p class="severity severity-{{ result.severity.lower() }}"><span data-i18n="Estimated severity">Estimated severity</span>: {{ result.severity }}</p>
+        {% endif %}
+        {% if result.gradcam_data_url %}
+          <details class="gradcam-toggle">
+            <summary data-i18n="Show Grad-CAM heatmap">Show Grad-CAM heatmap</summary>
+            <img src="{{ result.gradcam_data_url }}" alt="Grad-CAM heatmap" class="preview">
+          </details>
+        {% endif %}
+        {% if result.treatment %}
+          <p class="treatment"><strong data-i18n="Suggested treatment">Suggested treatment</strong>: {{ result.treatment }}</p>
+        {% endif %}
+        <h3 data-i18n="All predictions">All predictions</h3>
+        <ul class="predictions">
+          {% for label, confidence in result.raw %}
+            <li>
+              <div class="pred-row">
+                <span class="label">{{ label.replace('_', ' ') }}</span>
+                <span class="confidence">{{ (confidence * 100) | round(1) }}%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ (confidence * 100) | round(1) }}%"></div></div>
+            </li>
+          {% endfor %}
+        </ul>
       </div>
-    {% endif %}
+    {% endfor %}
 
     <p class="disclaimer" data-i18n="Educational demo — not a substitute for advice from a certified agronomist.">Educational demo — not a substitute for advice from a certified agronomist.</p>
   </div>
+  <script src="{{ url_for('static', filename='upload.js') }}"></script>
 </body>
 </html>
